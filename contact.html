@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us - String Solutions</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f9f9f9; }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: #1a7f3c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px;
+    }
+    nav .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    nav .logo img {
+      height: 45px;
+    }
+    nav .logo span {
+      color: white;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #d1e7dd;
+    }
+
+    header {
+      background: #ffffff;
+      padding: 30px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    header h2 { margin: 0; color: #0a9446; font-size: 2rem; }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .info { margin-bottom: 20px; }
+    .info h3 { color: #0a9446; }
+    form { margin-top: 20px; }
+    input, textarea, button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button { background: #0a9446; color: white; border: none; cursor: pointer; }
+    button:hover { background: #087a38; }
+    #responseMsg { margin-top: 15px; color: green; font-weight: bold; }
+
+    footer {
+      background: #1a7f3c;
+      color: white;
+      text-align: center;
+      padding: 15px 10px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="logo">
+    <img src="assets/logo.png" alt="String Solutions Logo">
+    <span>String Solutions</span>
+  </div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="solutions.html">Solutions</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<header>
+  <h2>Contact Us</h2>
+</header>
+
+<div class="container">
+  <div class="info">
+    <h3>Our Office</h3>
+    <p><b>Address:</b> 6/2 Shanti Niketan, Front of City Multi Hospital, Bhopal – 462001</p>
+    <p><b>Phone:</b> 9981839981, 9981839948</p>
+    <p><b>Email:</b> support@stringsolutions.co.in</p>
+  </div>
+
+  <h3>Get in Touch</h3>
+  <p>Have questions about Tally or our services? Fill the form below and our team will reach out to you shortly.</p>
+
+  <form id="contactForm">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <input type="text" name="phone" placeholder="Your Phone" required>
+    <textarea name="message" placeholder="Your Message" required></textarea>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="responseMsg"></p>
+</div>
+
+<footer>
+  <p>© 2025 String Solutions | Certified Tally Partner</p>
+</footer>
+
+<script>
+  const scriptURL = "https://script.google.com/macros/s/AKfycbxd49sOE6DaAxVt3aMK0ljnD3K_aRIFvfjpl9So3AJc0Fwbkg38iJ5mKOkXH2mLrBSV/exec";
+
+  document.getElementById("contactForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const formData = {
+      name: e.target.name.value,
+      email: e.target.email.value,
+      phone: e.target.phone.value,
+      message: e.target.message.value
+    };
+
+    fetch(scriptURL, {
+      method: "POST",
+      body: JSON.stringify(formData)
+    })
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("responseMsg").innerText = "✅ Thank you! Your response has been recorded.";
+      e.target.reset();
+    })
+    .catch(err => console.error("Error!", err.message));
+  });
+</script>
+
+</body>
+</html>

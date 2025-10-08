@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>String Solutions — Certified Tally Partner</title>
+  <meta name="description" content="String Solutions — Certified & Authorized Tally Partner. Tally Prime, Cloud, Implementation, Support, Data Sync, WhatsApp integrations and more." />
+  <link rel="icon" href="assets/logo.png" type="image/png" />
+  <style>
+    /* ================= Base / Tokens ================= */
+    :root{
+      --green:#197A3B;       /* primary from logo */
+      --green-600:#146533;
+      --ink:#0f172a;         /* headings */
+      --text:#1e293b;        /* body */
+      --muted:#64748b;       /* secondary text */
+      --soft:#f6fbf8;        /* soft bg */
+      --card:#f2f5f7;        /* card bg */
+      --border:#e2e8f0;      /* light border */
+      --white:#ffffff;       
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text); line-height:1.6; background:#fff;
+    }
+    img{max-width:100%; display:block}
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1120px,92%); margin-inline:auto}
+    .section{padding:64px 0}
+    .section.soft{background:var(--soft)}
+    h1,h2,h3,h4{color:var(--ink); margin:0 0 12px 0; line-height:1.2}
+    h2{font-size:clamp(28px,3.2vw,36px)}
+    h3{font-size:clamp(20px,2.4vw,24px)}
+    p{color:var(--muted)}
+    .center{text-align:center}
+
+    /* ================= Buttons ================= */
+    .btn{display:inline-block; padding:12px 18px; border-radius:14px; font-weight:600; border:2px solid transparent; transition:.18s linear}
+    .btn-primary{background:var(--green); color:#fff}
+    .btn-primary:hover{background:var(--green-600)}
+    .btn-ghost{background:transparent; border-color:var(--border)}
+    .btn-ghost:hover{border-color:var(--green); color:var(--green)}
+    .btn-outline{border:2px solid var(--green); color:var(--green); background:transparent}
+    .btn-outline:hover{background:var(--green); color:#fff}
+    .btn-white{background:#fff; color:var(--green); border:2px solid #fff}
+    .btn-white:hover{background:transparent; color:#fff}
+
+    /* ================= Navbar ================= */
+    .nav{position:fixed; inset:0 0 auto 0; background:#ffffffee; backdrop-filter:saturate(140%) blur(6px); border-bottom:1px solid var(--border); z-index:50}
+    .nav-row{display:flex; align-items:center; justify-content:space-between; min-height:64px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; color:var(--green-600)}
+    .brand img{height:50px; width:auto}
+    .nav-links{display:flex; gap:18px; align-items:center}
+    .nav a{font-weight:600}
+    .hamburger{display:none; background:none; border:none; padding:6px; cursor:pointer}
+    .hamburger span{display:block; width:24px; height:2px; background:#0f172a; margin:5px 0}
+
+    @media (max-width:900px){
+      .hamburger{display:block}
+      .nav-links{position:fixed; top:64px; right:-100%; width:min(320px, 86%); height:calc(100dvh - 64px); background:#fff; padding:24px; display:flex; flex-direction:column; gap:14px; box-shadow:-8px 0 24px rgba(2,6,23,.08); transition:right .25s}
+      .nav-links.open{right:0}
+    }
+
+    /* ================= Hero Slider ================= */
+    .hero{position:relative; height:100svh; /* safe viewport height to avoid mobile URL bar jump */ overflow:hidden; margin-top:64px}
+    .slides{height:100%; display:flex; transition:transform .55s ease-in-out; will-change:transform}
+    .slide{position:relative; min-width:100%; height:100%;}
+    .slide::before{ /* background image layer */
+      content:""; position:absolute; inset:0;   /* <-- pehle likho */
+  background-position: center;  /* <-- separately */
+  background-size: cover;       /* <-- separately */
+  background-repeat: no-repeat;; filter:saturate(105%);
+      background-image: var(--bg);
+      transform:translateZ(0);
+    }
+    .slide .overlay{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.28), rgba(0,0,0,.45))}
+    .hero-content{position:relative; height:100%; display:flex; flex-direction:column; justify-content:center; gap:12px; color:#fff}
+    .hero h1{font-size:clamp(28px,5vw,56px); font-weight:800}
+    .hero p{color:#e2e8f0; font-size:clamp(14px,2vw,18px)}
+    .accent{color:#9ef9c8}
+    .cta{display:flex; gap:12px; margin-top:6px}
+    .nav-arrow{position:absolute; top:50%; transform:translateY(-50%); background:#ffffffc9; border:none; font-size:32px; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; cursor:pointer; z-index:2}
+    .nav-arrow:hover{background:#fff}
+    .nav-arrow.left{left:16px}
+    .nav-arrow.right{right:16px}
+    .dots{position:absolute; bottom:16px; left:50%; transform:translateX(-50%); display:flex; gap:8px}
+    .dots button{width:10px; height:10px; border-radius:50%; background:#ffffff88; border:none; cursor:pointer}
+    .dots button.active{background:#fff}
+
+    /* ================= About ================= */
+    .about-grid{display:grid; grid-template-columns:1.15fr 1fr; gap:34px; align-items:center}
+    .about-media img{border-radius:22px; box-shadow:0 10px 30px rgba(2,6,23,.16)}
+    @media (max-width:980px){ .about-grid{grid-template-columns:1fr} }
+
+    /* ================= Cards / Grids ================= */
+    .cards{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:22px}
+    .card{background:#f8fafc; padding:22px; border-radius:18px; border:1px solid var(--border); transition:transform .15s, box-shadow .15s}
+    .card:hover{transform:translateY(-4px); box-shadow:0 10px 24px rgba(2,6,23,.08)}
+    .card .icon{font-size:28px}
+
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px}
+    .grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:18px}
+    .mini-card{background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px}
+
+    @media (max-width:1100px){ .cards{grid-template-columns:repeat(2,1fr)} .grid-4{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:980px){ .grid-3{grid-template-columns:1fr 1fr} }
+    @media (max-width:620px){ .cards,.grid-3,.grid-4{grid-template-columns:1fr} }
+    .cards a {
+  display: block;            /* pura <a> ko block banado */
+  text-decoration: none;     /* underline remove */
+  color: inherit;            /* text ka color same rahe */
+}
+
+.cards .card {
+  height: 100%;              /* sabhi cards ki height equal */
+  box-sizing: border-box;    /* padding + border ke saath balance */
+}
+
+
+    /* ================= Testimonial ================= */
+    .testimonial{background:linear-gradient(135deg, #ffffff, #f6fbf8); border:1px solid var(--border); border-radius:18px; padding:22px; max-width:760px; margin:16px auto 0; text-align:center}
+    .avatar{width:72px; height:72px; margin:8px auto 10px; border-radius:50%; background:var(--card)}
+    blockquote{font-size:18px; color:var(--ink); margin:0}
+    .author{margin-top:8px; color:var(--muted)}
+
+    /* ================= CTA ================= */
+    .cta{background:linear-gradient(90deg, var(--green-600), var(--green)); color:#fff}
+    .cta-row{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .cta h3{font-size:clamp(20px, 3vw, 28px); color:#fff}
+
+    /* ================= Footer ================= */
+    .footer{background:#0b1f16; color:#e6f5ee; padding-top:28px}
+    .footer-grid{display:grid; grid-template-columns:1.1fr .7fr 1fr 1.2fr; gap:24px; padding-bottom:18px}
+    .foot-brand img{width:120px}
+    .foot-links a{display:block; color:#c6f7df; margin:.2rem 0}
+    .foot-contact a{color:#c6f7df}
+    .foot-map iframe{width:100%; height:180px; border:0; border-radius:12px}
+    .copy{border-top:1px solid rgba(255,255,255,.12); padding:12px 0; text-align:center; color:#bfe9d5}
+    @media (max-width:980px){ .footer-grid{grid-template-columns:1fr 1fr} }
+    @media (max-width:620px){ .footer-grid{grid-template-columns:1fr} }
+
+    :focus-visible{outline:3px solid #7de3b3; outline-offset:2px}
+    .mini-card {
+  display: block;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-decoration: none;
+  color: #333;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.mini-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  background: #f3fff3; /* halka green hover */
+}
+.mini-card h4 {
+  margin-bottom: 10px;
+  color: #006400; /* dark green heading */
+}
+
+  </style>
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <header class="nav">
+    <div class="container nav-row">
+      <a class="brand" href="#home">
+        <img src="assets/logo.png" alt="String Solutions logo" />
+        <span>String Solutions</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#products">Products</a>
+        <a href="#solutions">Solutions</a>
+        <a class="btn btn-outline" href="contact.html">Contact</a>
+
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Open Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= HERO SLIDER ================= -->
+  <section class="hero" id="home" aria-label="Hero Slider">
+    <div class="slides" id="slides">
+      <!-- Slide 1 -->
+      <article class="slide" style="--bg:url('assets/banner-1.jpg">
+        <div class="overlay"></div>
+        <div class="hero-content container">
+          <h1>Simplify <span class="accent">Business</span>, Amplify <span class="accent">Growth</span></h1>
+          <p>Certified Tally Partner • 18+ Years • 2500+ Clients</p>
+          <div class="cta">
+            <a href="#contact" class="btn btn-primary">Get Started</a>
+            <a href="#services" class="btn btn-ghost">Explore Services</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 2 -->
+      <article class="slide" style="--bg:url('assets/banner-2.jpg')">
+        <div class="overlay"></div>
+        <div class="hero-content container">
+          <h1>Tally on <span class="accent">Cloud</span> — Work from Anywhere</h1>
+          <p>Secure access • Uptime • Backups • Team collaboration</p>
+          <div class="cta"><a href="#services" class="btn btn-primary">See How</a></div>
+        </div>
+      </article>
+
+      <!-- Slide 3 -->
+      <article class="slide" style="--bg:url('assets/banner-3.jpg')">
+        <div class="overlay"></div>
+        <div class="hero-content container">
+          <h1>Customization, Implementation & <span class="accent">Fast Support</span></h1>
+          <p>Deploy Tally Prime with WhatsApp reports & automation</p>
+          <div class="cta"><a href="#contact" class="btn btn-primary">Talk to Experts</a></div>
+        </div>
+      </article>
+    </div>
+
+    <button class="nav-arrow left" id="prev" aria-label="Previous slide">‹</button>
+    <button class="nav-arrow right" id="next" aria-label="Next slide">›</button>
+
+    <div class="dots" id="dots" aria-label="Slide indicators"></div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section about" id="about">
+    <div class="container about-grid">
+      <div class="about-media">
+        <img src="assets/about.jpg" alt="Laptop with analytics sheet" loading="lazy">
+      </div>
+      <div class="about-text">
+        <h2>About <span class="accent">String Solutions</span></h2>
+        <p>
+          String Solutions is a certified and authorized Tally Sales, Service, and Implementation Partner of Tally Solutions Pvt. Ltd., proudly serving clients since 2007 with over 18 years of expertise. With a focus on innovation, customization, and client success, we deliver unmatched service and support for all your accounting needs.
+        </p>
+        <p>
+          From Tally Prime to cloud-based Tally deployments, our expert team ensures that your business runs smoothly, efficiently, and with full compliance.
+        </p>
+        <a href="about.html" class="btn btn-primary">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="section" id="services">
+    <div class="container">
+      <h2 class="center">Our Tally <span class="accent">Services</span></h2>
+      <div class="cards">
+
+        <!-- Tally Support -->
+        <a href="https://tallysolutions.com/buy-tally/" target="_blank" style="text-decoration:none; color:inherit;">
+          <div class="card">
+            <div class="icon">🛟</div>
+            <h3>Tally Support</h3>
+            <p>End-to-end technical assistance and expert guidance for all Tally software issues.</p>
+          </div>
+        </a>
+
+        <!-- Tally on Cloud -->
+        <a href="https://tallysolutions.com/buy-tally/" target="_blank" style="text-decoration:none; color:inherit;">
+          <div class="card">
+            <div class="icon">☁️</div>
+            <h3>Tally on Cloud</h3>
+            <p>Access your Tally data securely from anywhere with our reliable cloud solutions.</p>
+          </div>
+        </a>
+
+        <!-- Tally Implementation -->
+        <a href="https://tallysolutions.com/buy-tally/" target="_blank" style="text-decoration:none; color:inherit;">
+          <div class="card">
+            <div class="icon">⚙️</div>
+            <h3>Tally Implementation</h3>
+            <p>Customized setup and deployment of Tally for your business needs and processes.</p>
+          </div>
+        </a>
+
+        <!-- Tally Data Synchronization -->
+        <a href="https://tallysolutions.com/buy-tally/" target="_blank" style="text-decoration:none; color:inherit;">
+          <div class="card">
+            <div class="icon">🔁</div>
+            <h3>Tally Data Synchronization</h3>
+            <p>Seamless syncing of Tally data across multiple branches or locations in real-time.</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= WHY US ================= -->
+  <section class="section soft" id="why">
+    <div class="container">
+      <h2 class="center">Why Choose <span class="accent">String Solutions</span>?</h2>
+      <div class="grid-4">
+
+        <a href="https://drive.google.com/drive/folders/1FG_8OlefpanDheie_syTpjvUKoGtNN3O?usp=sharing" target="_blank" style="text-decoration:none; color:inherit;">
+          <div class="mini-card"><h4>Certified</h4><p>Authorized Tally Partner</p></div>
+        </a>
+
+        <a href="https://drive.google.com/drive/folders/1FG_8OlefpanDheie_syTpjvUKoGtNN3O?usp=sharing" target="_blank" style="text-decoration:none; color:inherit;">
+          <div class="mini-card"><h4>18+ Years</h4><p>Proven Experience</p></div>
+        </a>
+
+        <a href="https://drive.google.com/drive/folders/1FG_8OlefpanDheie_syTpjvUKoGtNN3O?usp=sharing" target="_blank" style="text-decoration:none; color:inherit;">
+          <div class="mini-card"><h4>2500+ Clients</h4><p>Trusted Across MP</p></div>
+        </a>
+
+        <a href="https://drive.google.com/drive/folders/1FG_8OlefpanDheie_syTpjvUKoGtNN3O?usp=sharing" target="_blank" style="text-decoration:none; color:inherit;">
+          <div class="mini-card"><h4>Customization</h4><p>Process-fit Solutions</p></div>
+        </a>
+
+        <a href="https://drive.google.com/drive/folders/1FG_8OlefpanDheie_syTpjvUKoGtNN3O?usp=sharing" target="_blank" style="text-decoration:none; color:inherit;">
+          <div class="mini-card"><h4>Fast Support</h4><p>Training & Assistance</p></div>
+        </a>
+
+        <a href="https://drive.google.com/drive/folders/1FG_8OlefpanDheie_syTpjvUKoGtNN3O?usp=sharing" target="_blank" style="text-decoration:none; color:inherit;">
+          <div class="mini-card"><h4>Cost-effective</h4><p>AMC & Rentals</p></div>
+        </a>
+
+        <a href="https://drive.google.com/drive/folders/1FG_8OlefpanDheie_syTpjvUKoGtNN3O?usp=sharing" target="_blank" style="text-decoration:none; color:inherit;">
+          <div class="mini-card"><h4>Cloud Ready</h4><p>AWS & WhatsApp</p></div>
+        </a>
+
+        <a href="https://drive.google.com/drive/folders/1FG_8OlefpanDheie_syTpjvUKoGtNN3O?usp=sharing" target="_blank" style="text-decoration:none; color:inherit;">
+          <div class="mini-card"><h4>Reliable</h4><p>Timely Updates & Training</p></div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= PRODUCTS ================= -->
+  <section class="section" id="products">
+    <div class="container">
+      <h2 class="center">Our <span class="accent">Products</span></h2>
+      <div class="grid-3">
+
+        <a href="products.html" class="mini-card">
+          <h4>Tally Prime</h4>
+          <p>Complete accounting & inventory.</p>
+        </a>
+
+        <a href="products.html" class="mini-card">
+          <h4>New Tally License</h4>
+          <p>Single & Multi-user.</p>
+        </a>
+
+        <a href="products.html" class="mini-card">
+          <h4>TSS Renewals</h4>
+          <p>Updates, connectivity, e-invoicing.</p>
+        </a>
+
+        <a href="products.html" class="mini-card">
+          <h4>Single → Multi-user Upgrade</h4>
+          <p>Scale with your team.</p>
+        </a>
+
+        <a href="products.html" class="mini-card">
+          <h4>Tally on Cloud / AWS</h4>
+          <p>Secure remote access.</p>
+        </a>
+
+        <a href="products.html" class="mini-card">
+          <h4>Biz Analyst App</h4>
+          <p>Mobile dashboards & alerts.</p>
+        </a>
+
+        <a href="products.html" class="mini-card">
+          <h4>CredFlow</h4>
+          <p>Collections & cashflow.</p>
+        </a>
+
+        <a href="products.html" class="mini-card">
+          <h4>WhatsApp Integrations</h4>
+          <p>Invoices, reminders, reports.</p>
+        </a>
+
+        <a href="products.html" class="mini-card">
+          <h4>NPAV Antivirus</h4>
+          <p>Endpoint protection.</p>
+        </a>
+
+        <a href="products.html" class="mini-card">
+          <h4>Hardware & Networking</h4>
+          <p>Printers, setup, support.</p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= SOLUTIONS ================= -->
+  <section class="section soft" id="solutions">
+    <div class="container">
+      <h2 class="center">Business <span class="accent">Solutions</span> We Offer</h2>
+      <div class="grid-4">
+
+        <a href="solutions.html" class="mini-card">
+          <h4>Retail & POS</h4>
+          <p>GST billing, stock, reports.</p>
+        </a>
+
+        <a href="solutions.html" class="mini-card">
+          <h4>Corporate Accounting</h4>
+          <p>Multi-branch, audit, MIS.</p>
+        </a>
+
+        <a href="solutions.html" class="mini-card">
+          <h4>Manufacturing</h4>
+          <p>BOM, job work, costing.</p>
+        </a>
+
+        <a href="solutions.html" class="mini-card">
+          <h4>Business Automation</h4>
+          <p>Approvals, reminders, workflows.</p>
+        </a>
+
+        <a href="solutions.html" class="mini-card">
+          <h4>Multi-branch Data Sync</h4>
+          <p>Real-time consolidation.</p>
+        </a>
+
+        <a href="solutions.html" class="mini-card">
+          <h4>MIS & Dashboards</h4>
+          <p>KPIs & analytics.</p>
+        </a>
+
+        <a href="solutions.html" class="mini-card">
+          <h4>Compliance</h4>
+          <p>GST, e-way bill, e-invoice.</p>
+        </a>
+
+        <a href="solutions.html" class="mini-card">
+          <h4>Training</h4>
+          <p>User onboarding & SOPs.</p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+  n>
+
+  <!-- ================= TESTIMONIAL ================= -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <h2 class="center">Success <span class="accent">Story</span></h2>
+      <div class="testimonial">
+        <div class="avatar"></div>
+        <blockquote>“String Solutions customized Tally exactly to our process and their support is super fast. Highly recommended for implementations and training.”</blockquote>
+        <div class="author">— Kumar Jain</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="section cta">
+    <div class="container cta-row">
+      <h3>Ready to Transform Your Business?</h3>
+      <a href="contact.html" class="btn btn-white">Get Started Today</a>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER / CONTACT ================= -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="foot-brand">
+        <img src="assets/logo.png" alt="String Solutions logo" />
+        <p>Certified Tally Partner • End-to-end solutions, customization, cloud & support.</p>
+      </div>
+
+      <div class="foot-links">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#solutions">Solutions</a>
+      </div>
+
+      <div class="foot-contact">
+        <h4>Contact</h4>
+        <p><strong>Email:</strong> <a href="mailto:support@stringsolutions.co.in">support@stringsolutions.co.in</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+919981839981">9981839981</a>, <a href="tel:+919981839948">9981839948</a></p>
+        <p><strong>Address:</strong> 6/2 Shanti Niketan, Front of City Multi Hospital, Bhopal – 462001</p>
+        <p><strong>Website:</strong> <a href="https://www.stringsolutions.co.in" target="_blank" rel="noopener">www.stringsolutions.co.in</a></p>
+      </div>
+
+      <div class="foot-map">
+        <h4>Find Us</h4>
+        <iframe title="String Solutions Location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Shanti%20Niketan%20Bhopal%20462001&output=embed"></iframe>
+      </div>
+    </div>
+
+    <div class="copy">© <span id="year"></span> String Solutions. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // ================= Mobile Nav =================
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger?.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // ================= Hero Slider =================
+    const slidesWrap = document.getElementById('slides');
+    const dotsWrap   = document.getElementById('dots');
+    const prevBtn    = document.getElementById('prev');
+    const nextBtn    = document.getElementById('next');
+
+    let index = 0; let timer; const slides = Array.from(document.querySelectorAll('.slide')); const total = slides.length;
+
+    function goTo(i){ index = (i + total) % total; slidesWrap.style.transform = `translateX(-${index * 100}%)`; updateDots(); }
+    function next(){ goTo(index + 1); }
+    function prev(){ goTo(index - 1); }
+
+    function startAuto(){ stopAuto(); timer = setInterval(next, 3000); }
+    function stopAuto(){ if (timer) clearInterval(timer); }
+
+    function buildDots(){
+      for(let i=0;i<total;i++){ const b=document.createElement('button'); if(i===0) b.classList.add('active'); b.setAttribute('aria-label',`Go to slide ${i+1}`); b.addEventListener('click',()=>{goTo(i); startAuto();}); dotsWrap.appendChild(b); }
+    }
+    function updateDots(){ dotsWrap.querySelectorAll('button').forEach((b,i)=> b.classList.toggle('active', i===index)); }
+
+    function preloadBackgrounds(){ // avoid black flash on slide change
+      slides.forEach(slide => { const url = getComputedStyle(slide).getPropertyValue('--bg').trim().replace(/^url\(['"]?/, '').replace(/['"]?\)$/, ''); const img = new Image(); img.src = url; });
+    }
+
+    document.getElementById('prev').addEventListener('click', ()=>{ prev(); startAuto(); });
+    document.getElementById('next').addEventListener('click', ()=>{ next(); startAuto(); });
+
+    buildDots();
+    preloadBackgrounds();
+    startAuto();
+
+    // Pause on hover (desktop)
+    document.querySelector('.hero').addEventListener('mouseenter', stopAuto);
+    document.querySelector('.hero').addEventListener('mouseleave', startAuto);
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

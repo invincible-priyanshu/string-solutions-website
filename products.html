@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Products - String Solutions</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #222;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: #1a7f3c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px;
+    }
+
+    nav .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav .logo img {
+      height: 45px;
+    }
+
+    nav .logo span {
+      color: white;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #d1e7dd;
+    }
+
+    header {
+      background: #1a7f3c; /* dark green */
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .product-card {
+      background: #f8fff9; /* light greenish white */
+      border: 1px solid #d1e7dd;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 25px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 6px 16px rgba(0,0,0,0.1);
+    }
+
+    .product-card h2 {
+      margin-top: 0;
+      color: #1a7f3c;
+    }
+
+    .product-card p {
+      line-height: 1.6;
+    }
+
+    .btn-contact {
+      display: block;
+      width: fit-content;
+      margin: 40px auto;
+      background: #1a7f3c;
+      color: white;
+      padding: 14px 28px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+
+    .btn-contact:hover {
+      background: #145f2d;
+    }
+
+    footer {
+      background: #1a7f3c;
+      color: white;
+      text-align: center;
+      padding: 15px 10px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="logo">
+    <img src="assets/logo.png" alt="String Solutions Logo">
+    <span>String Solutions</span>
+  </div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="solutions.html">Solutions</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<header>
+  <h1>Our Products & Services</h1>
+  <p>Explore our wide range of Tally solutions and business services</p>
+</header>
+
+<div class="container">
+  <div class="product-card">
+    <h2>Tally Prime Solutions</h2>
+    <p>Setup, cloud access, and WhatsApp integrations with complete implementation support. Our certified team ensures smooth and reliable deployment of Tally Prime for your business.</p>
+  </div>
+
+  <div class="product-card">
+    <h2>New Tally License</h2>
+    <p>Single-user and multi-user Tally license setup with quick activation and customer-friendly support. Perfect for businesses scaling operations.</p>
+  </div>
+
+  <div class="product-card">
+    <h2>Tally Upgrade Services</h2>
+    <p>Upgrade from Single to Multi-user Tally effortlessly with secure migration and zero downtime. Designed for companies expanding workforce and accounting requirements.</p>
+  </div>
+
+  <div class="product-card">
+    <h2>Tally Software Services (TSS)</h2>
+    <p>Timely TSS renewals with access to the latest features, bug fixes, and compliance updates. Ensures your Tally always stays future-ready.</p>
+  </div>
+
+  <div class="product-card">
+    <h2>Tally Customization</h2>
+    <p>Customized reports, modules, and integrations built as per your business needs. Our experts tailor Tally functionalities to match your workflow.</p>
+  </div>
+
+  <div class="product-card">
+    <h2>Tally on Cloud & AWS</h2>
+    <p>Access Tally securely from anywhere with our cloud hosting solutions powered by AWS. Reliable, scalable, and cost-effective for modern businesses.</p>
+  </div>
+
+  <div class="product-card">
+    <h2>Mobile App Integrations</h2>
+    <p>Seamless integration with Biz Analyst and CredFlow mobile apps. Manage invoices, reminders, and reports right from your smartphone.</p>
+  </div>
+
+  <div class="product-card">
+    <h2>WhatsApp Integration</h2>
+    <p>Send invoices, reminders, and business reports directly to clients over WhatsApp. Boost efficiency and improve customer engagement.</p>
+  </div>
+
+  <div class="product-card">
+    <h2>NPAV Antivirus Solutions</h2>
+    <p>Protect your business systems with NPAV antivirus and firewall solutions. Lightweight and effective security tailored for SMEs.</p>
+  </div>
+
+  <div class="product-card">
+    <h2>Hardware & Networking Services</h2>
+    <p>From printers to complete office networking, we provide end-to-end hardware setup to ensure smooth business operations.</p>
+  </div>
+
+  <a href="contact.html" class="btn-contact">Contact Us</a>
+</div>
+
+<footer>
+  <p>© 2025 String Solutions | Certified Tally Partner</p>
+</footer>
+</body>
+</html>
